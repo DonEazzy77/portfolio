@@ -1,0 +1,70 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+/**
+ * Vorlage für die Leistungs-Unterseiten unter /leistungen/<name>/ (Meilenstein 3, Tranche 1).
+ *
+ * Gibt jeder Unterseite dasselbe Gerüst: Pfadzeile zurück zur Übersicht, genau eine
+ * Hauptüberschrift, strukturierte Daten (Leistung + Pfadzeile) und die maßgebliche Adresse
+ * mit Schrägstrich am Ende (kommt aus BaseLayout).
+ *
+ * Texte (Titel, Beschreibung, Überschrift, Inhalt) kommen aus dem Wortlaut von Biz mit
+ * Kurzpass S&R – hier wird nichts erfunden und nichts umformuliert.
+ *
+ * entwurf = true: Seite trägt noindex und steht NICHT in der Sitemap und in keiner Navigation.
+ * Erst mit dem Livegang der Tranche auf false setzen (Torsten 07.12.2026: gebaut, nicht verlinkt).
+ */
+interface Props {
+  title: string;
+  description?: string;
+  /** Name der Leistung: Pfadzeile, Hauptüberschrift, strukturierte Daten. */
+  name: string;
+  entwurf?: boolean;
+}
+
+const { title, description, name, entwurf = true } = Astro.props;
+
+const SITE = 'https://torsten-guenter.de';
+const url = new URL(Astro.url.pathname, SITE).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Start', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Leistungen', item: `${SITE}/leistungen/` },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    url,
+    ...(description ? { description } : {}),
+    provider: { '@type': 'Person', name: 'Torsten Günter', url: `${SITE}/` },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} noindex={entwurf} jsonLd={jsonLd}>
+  <div class="py-16 md:py-24 lg:py-32">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      {/* Pfadzeile: eine Ebene unter der Übersicht */}
+      <nav aria-label="Brotkrumen" class="text-sm text-text-secondary mb-8">
+        <a href="/leistungen/" class="hover:text-text-primary underline-offset-4 hover:underline">Leistungen</a>
+        <span aria-hidden="true" class="mx-2">→</span>
+        <span class="text-text-primary" aria-current="page">{name}</span>
+      </nav>
+
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium text-text-primary leading-tight mb-5">
+        <slot name="ueberschrift">{name}</slot>
+      </h1>
+
+      <slot />
+
+    </div>
+  </div>
+</BaseLayout>

@@ -9,6 +9,8 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   noindex?: boolean;
+  /** Strukturierte Daten (schema.org) als Objekt oder Liste; wird als JSON-LD in den Kopf geschrieben. */
+  jsonLd?: object | object[];
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   ogTitle,
   ogDescription,
   noindex = false,
+  jsonLd,
 } = Astro.props;
 
 // og:/twitter: spiegeln standardmäßig Title und Description der jeweiligen Seite,
@@ -38,6 +41,9 @@ const socialDescription = ogDescription ?? description;
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <link rel="canonical" href={new URL(Astro.url.pathname, 'https://torsten-guenter.de').href} />
+
+    {/* JSON-LD ist ein Datenblock, kein ausführbares Skript – die CSP bleibt unberührt. */}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
