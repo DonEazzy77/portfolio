@@ -1,11 +1,79 @@
 ---
 import LeistungLayout from '../../layouts/LeistungLayout.astro';
 
-// GERÜST, ohne Seitentext (Torsten 07.12.2026: Vorarbeit sofort, gebaut, nicht verlinkt).
-// Adresse laut Seitenplan Biz v0.1 (04.12.2026); Name der Gruppe laut Rangfolge Torsten 04.12.2026.
-// Titel, Beschreibung und Inhalt folgen aus dem Wortlaut von Biz mit Kurzpass S&R.
+// Wortlaut 1:1 aus selbststaendigkeit/entwurf_wortlaut_website-check_2026-12-04_v0.1.md, Abschnitt 1
+// (Biz; Kurzpass S&R ①-209 vom 04.12.2026). Per Skript übernommen, nichts umformuliert.
+// Ausgespart nach Biz ④-183: [Preis], [Anrechnung], der Klammertext hinter der Handlungsaufforderung,
+// der Verweis auf eine Arbeit (Auflage S&R). Abschnitte 2 und 3 der Datei sind intern.
+// Gebaut, nicht live: entwurf (noindex, nicht in Sitemap, nicht verlinkt) bis zum Livegang der Tranche 1.
 ---
 
-<LeistungLayout title="Website-Check — Torsten Günter" name="Website-Check" entwurf>
-  {/* Inhalt folgt aus dem Wortlaut. */}
+<LeistungLayout
+  title="Website-Check für selbst gebaute Websites · Torsten Günter"
+  description="Sie haben Ihre Website selbst gebaut, mit einem Baukasten oder mit KI? Ich prüfe sie, sage Ihnen in klaren Worten, was ich gemessen habe, und behebe es auf Wunsch in kleinen, festen Schritten."
+  name="Website-Check"
+  entwurf
+>
+  <div class="max-w-3xl space-y-14">
+
+    <div class="space-y-5">
+      <p class="text-lg text-text-secondary leading-relaxed">Für Betriebe, die ihre Website selbst gebaut haben.</p>
+      <p class="text-base text-text-secondary leading-relaxed">Sie haben Ihre Website selbst gebaut, mit einem Baukasten oder mit KI. Sie steht, aber sie wird kaum gefunden, oder etwas läuft nicht so, wie es soll. Dafür ist der Website-Check da. Ich prüfe Ihre Seite, sage Ihnen in klaren Worten, was ich gemessen habe, und behebe es auf Wunsch in kleinen, festen Schritten. Ihre Seite bleibt Ihre Seite: Ich fange nicht bei null an, ich sehe nach.</p>
+    </div>
+
+    <section>
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-text-primary mb-5">Was ich prüfe</h2>
+      <ul class="list-disc pl-5 space-y-2 text-base text-text-secondary leading-relaxed marker:text-primary">
+            <li>Auffindbarkeit: Seitentitel, Beschreibungen, Sitemap, Anmeldung bei Google.</li>
+            <li>Technik: Ladezeit, Darstellung auf dem Handy, Verschlüsselung, Weiterleitungen.</li>
+            <li>Kontaktwege: ob Ihr Formular ankommt und Telefon und E-Mail erreichbar sind.</li>
+            <li>Pflichtangaben: ob Impressum und Datenschutzerklärung vorhanden und erreichbar sind. Eine rechtliche Prüfung ist das nicht.</li>
+            <li>Ihr Eintrag bei Google: ob es ein Unternehmensprofil gibt und was darin fehlt.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-text-primary mb-5">Was Sie bekommen</h2>
+      <div class="space-y-6">
+          <div>
+            <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Erste Einschätzung, kostenlos.</h3>
+            <p class="text-base text-text-secondary leading-relaxed">Sie nennen mir die Adresse Ihrer Website und sagen in ein, zwei Sätzen, worum es geht. Ich sehe mir die Seite an und schreibe Ihnen die wichtigsten Punkte per E-Mail. Das kostet Sie nichts.</p>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Website-Check mit Bericht.</h3>
+            <p class="text-base text-text-secondary leading-relaxed">Ich messe Ihre Seite durch und schreibe auf, was ich gefunden habe: verständlich, nach Dringlichkeit geordnet, mit dem, was ich jeweils vorschlage. Den Bericht behalten Sie, auch wenn Sie danach selbst weitermachen.</p>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Umsetzung in kleinen, festen Schritten.</h3>
+            <p class="text-base text-text-secondary leading-relaxed">Was Sie beheben lassen möchten, vereinbaren wir vorher: Umfang und Preis je Schritt. Danach messe ich nach und zeige Ihnen den Stand vorher und nachher.</p>
+          </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-text-primary mb-5">So läuft es ab</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-base text-text-secondary leading-relaxed marker:text-primary marker:font-semibold">
+            <li>Sie schicken mir die Adresse Ihrer Website.</li>
+            <li>Sie bekommen meine erste Einschätzung per E-Mail.</li>
+            <li>Sie entscheiden, ob Sie den Website-Check mit Bericht möchten.</li>
+            <li>Sie entscheiden, welche Schritte ich umsetze und welche Sie selbst machen.</li>
+            <li>Ich messe nach.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-text-primary mb-5">Was ich nicht verspreche</h2>
+      <p class="text-base text-text-secondary leading-relaxed">Einen bestimmten Platz bei Google kann niemand zusagen. Ich sage Ihnen, was ich gemessen habe, was ich ändere und was sich danach messen lässt.</p>
+    </section>
+
+    <div class="flex flex-wrap gap-4">
+      <a href="/kontakt/" class="inline-flex items-center px-6 py-3 rounded-lg bg-primary hover:bg-primary-hover text-white font-medium transition-all duration-200">
+        Schicken Sie mir die Adresse Ihrer Website.
+      </a>
+      <a href="/leistungen/seo/" class="inline-flex items-center px-6 py-3 rounded-lg border border-primary text-primary hover:bg-primary-soft font-medium transition-all duration-200">
+        Wenn es vor allem ums Gefundenwerden geht
+      </a>
+    </div>
+
+  </div>
 </LeistungLayout>
