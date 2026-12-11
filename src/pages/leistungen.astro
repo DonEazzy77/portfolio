@@ -15,6 +15,8 @@ interface Gruppe {
   titel: string;
   vorbemerkung?: string;
   items: Leistung[];
+  /** Verweis am Ende der Gruppe auf die Unterseite (Wortlaut Biz ④-212, Wert S&R ①-257). */
+  mehr?: { label: string; href: string };
 }
 
 const gruppen: Gruppe[] = [
@@ -29,6 +31,7 @@ const gruppen: Gruppe[] = [
       { titel: 'Impressum & Datenschutz-Basics', text: 'Impressum, Datenschutzerklärung, Cookie-freie Analytics: die formalen Grundlagen Ihrer Website, sorgfältig umgesetzt. Keine Rechtsberatung — bei rechtlichen Fragen verweise ich an Ihren Anwalt.' },
       { titel: 'Website-Betreuung', text: 'Updates, Sicherheit, kleine Änderungen — damit die Seite gepflegt bleibt, ohne dass Sie sich darum kümmern müssen.' },
     ],
+    mehr: { label: 'Mehr zu Webdesign und Website-Erstellung', href: '/leistungen/webdesign/' },
   },
   {
     nr: '2',
@@ -38,9 +41,17 @@ const gruppen: Gruppe[] = [
       { titel: 'Google-Unternehmensprofil einrichten & optimieren', text: 'Der Eintrag, der bei Google Maps und der lokalen Suche erscheint — vollständig eingerichtet, richtlinienkonform und auf Ihre Leistungen zugeschnitten. Ich habe diesen Prozess für mein eigenes Profil vollständig durchlaufen und dokumentiert.' },
       { titel: 'Social-Media-Banner & Brand-Assets', text: 'Konsistente Grafiken für LinkedIn, XING und Co. — passend zu Ihrem Auftritt, in reproduzierbarer Qualität.' },
     ],
+    mehr: { label: 'Mehr zu SEO und Google-Unternehmensprofil', href: '/leistungen/seo/' },
   },
   {
     nr: '3',
+    titel: 'Website-Check',
+    vorbemerkung: 'Sie haben Ihre Website selbst gebaut, mit einem Baukasten oder mit KI? Ich prüfe sie, sage Ihnen in klaren Worten, was ich gemessen habe, und behebe es auf Wunsch in kleinen, festen Schritten.',
+    items: [],
+    mehr: { label: 'Zum Website-Check', href: '/leistungen/website-check/' },
+  },
+  {
+    nr: '4',
     titel: 'E-Commerce & CRM',
     items: [
       { titel: 'Onlineshop-Erstellung und Optimierung (Shopify)', text: 'Shop aufsetzen oder bestehenden Shop verbessern: Produktdarstellung, Checkout, Anbindungen — aus operativer Shop-Praxis.' },
@@ -50,7 +61,7 @@ const gruppen: Gruppe[] = [
     ],
   },
   {
-    nr: '4',
+    nr: '5',
       titel: 'KI-Automatisierung',
     vorbemerkung: 'Künstliche Intelligenz ist bei mir kein Schlagwort, sondern täglicher Werkzeugkasten — ich arbeite selbst durchgehend KI-gestützt. Diese Erfahrung gebe ich weiter:',
     items: [
@@ -117,6 +128,7 @@ const pageOgTitle = 'Leistungen — Webdesign & Online-Marketing · Villingen-Sc
                 <p class="text-sm text-text-secondary leading-relaxed mb-6">{gruppe.vorbemerkung}</p>
               )}
 
+              {gruppe.items.length > 0 && (
               <ul class="space-y-5">
               {gruppe.items.map((item) => (
                 <li>
@@ -138,6 +150,17 @@ const pageOgTitle = 'Leistungen — Webdesign & Online-Marketing · Villingen-Sc
                 </li>
               ))}
               </ul>
+              )}
+
+              {gruppe.mehr && (
+                <a
+                  href={gruppe.mehr.href}
+                  class="group inline-flex items-center gap-1.5 mt-6 text-primary font-medium hover:text-primary-hover"
+                >
+                  <span aria-hidden="true">→</span>
+                  <span class="group-hover:underline underline-offset-2">{gruppe.mehr.label}</span>
+                </a>
+              )}
             </div>
           </article>
         ))}
