@@ -1,11 +1,84 @@
 ---
 import LeistungLayout from '../../layouts/LeistungLayout.astro';
 
-// GERÜST, ohne Seitentext (Torsten 07.12.2026: Vorarbeit sofort, gebaut, nicht verlinkt).
-// Adresse laut Seitenplan Biz v0.1 (04.12.2026); Name der Gruppe laut Rangfolge Torsten 04.12.2026.
-// Titel, Beschreibung und Inhalt folgen aus dem Wortlaut von Biz mit Kurzpass S&R.
+// Wortlaut 1:1 aus selbststaendigkeit/entwurf_wortlaut_webdesign_2026-12-11_v0.2.md, Abschnitt 1
+// (Biz; Wert S&R ①-247, Torsten-Go 11.12.2026 18:23; Auftrag Biz ④-206). Per Skript übernommen, nichts umformuliert.
+// Ausgespart: der Klammertext hinter der Handlungsaufforderung. Abschnitte 2 ff. der Datei sind intern.
 ---
 
-<LeistungLayout title="Websites — Torsten Günter" name="Websites" entwurf>
-  {/* Inhalt folgt aus dem Wortlaut. */}
+<LeistungLayout
+  title="Website erstellen lassen · Webdesign von Torsten Günter"
+  description="Sie möchten eine Website erstellen lassen oder Ihre alte Seite erneuern? Ich plane, gestalte und baue sie: Konzept, Texte, Design und Technik aus einer Hand."
+  name="Websites"
+  entwurf
+>
+  <Fragment slot="ueberschrift">Website erstellen lassen</Fragment>
+  <div class="max-w-3xl space-y-14">
+
+    <div class="space-y-5">
+      <p class="text-lg text-text-secondary leading-relaxed">Webdesign und Webentwicklung für kleine und mittlere Betriebe.</p>
+      <p class="text-base text-text-secondary leading-relaxed">Sie brauchen eine neue Website, oder Ihre alte passt nicht mehr zu Ihrem Betrieb. Ich plane, gestalte und baue sie für Sie. Konzept, Texte, Design und technische Umsetzung kommen aus einer Hand, und Sie haben einen Ansprechpartner: vom ersten Gespräch bis zum Livegang und, wenn Sie möchten, auch danach. Ich baue Ihre Seite von Hand und eigens für Ihren Betrieb, ob Handwerksbetrieb, Fahrschule, Büro oder Laden.</p>
+    </div>
+
+    <section>
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-text-primary mb-5">Was ich mache</h2>
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Neue Website.</h3>
+          <p class="text-base text-text-secondary leading-relaxed">Von der Struktur bis zum Livegang: Konzept, Texte, Design und technische Umsetzung. <a href="/arbeiten/website/" class="inline-flex items-center gap-1 text-primary font-medium hover:text-primary-hover hover:underline underline-offset-2 whitespace-nowrap"><span aria-hidden="true">→</span> Arbeiten: torsten-guenter.de</a></p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Relaunch.</h3>
+          <p class="text-base text-text-secondary leading-relaxed">Ihre bestehende Seite wird erneuert. Die Inhalte übernehme ich sorgfältig, und die alten Adressen leite ich auf die neuen weiter. <a href="/arbeiten/7miles/" class="inline-flex items-center gap-1 text-primary font-medium hover:text-primary-hover hover:underline underline-offset-2 whitespace-nowrap"><span aria-hidden="true">→</span> Arbeiten: Fahrschule 7Miles</a></p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Landingpage.</h3>
+          <p class="text-base text-text-secondary leading-relaxed">Eine einzelne Seite mit einem klaren Ziel: für ein Angebot, eine Aktion oder eine Kampagne.</p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Grundlagen fürs Gefundenwerden.</h3>
+          <p class="text-base text-text-secondary leading-relaxed">Seitentitel und Beschreibungen, saubere Überschriften, Darstellung auf dem Handy, kurze Ladezeiten, Verschlüsselung. Das gehört bei mir zum Bau und ist kein Zusatz.</p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Impressum und Datenschutz-Basics.</h3>
+          <p class="text-base text-text-secondary leading-relaxed">Impressum, Datenschutzerklärung und eine Besuchsstatistik ohne Cookies: die formalen Grundlagen Ihrer Website, sorgfältig umgesetzt. Keine Rechtsberatung — bei rechtlichen Fragen verweise ich an Ihren Anwalt.</p>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-medium text-text-primary mb-2">Betreuung danach.</h3>
+          <p class="text-base text-text-secondary leading-relaxed">Updates, Sicherheit und kleine Änderungen, damit die Seite gepflegt bleibt, ohne dass Sie sich darum kümmern müssen.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-text-primary mb-5">So läuft es ab</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-base text-text-secondary leading-relaxed marker:text-primary marker:font-semibold">
+        <li>Sie schreiben mir kurz, worum es geht.</li>
+        <li>Wir sprechen über Ihr Vorhaben: was die Seite leisten soll und was schon da ist.</li>
+        <li>Sie bekommen eine klare Einschätzung und ein Angebot mit festem Umfang.</li>
+        <li>Ich baue die Seite. Sie sehen sie, bevor sie online geht.</li>
+        <li>Die Seite geht live. Auf Wunsch betreue ich sie weiter.</li>
+      </ol>
+    </section>
+    <section>
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-text-primary mb-5">Was eine Website kostet</h2>
+      <p class="text-base text-text-secondary leading-relaxed">Das hängt vom Umfang ab: wie viele Seiten es werden, welche Texte und Bilder schon da sind und was die Seite können soll. Darum steht hier kein Pauschalpreis. Nach unserem Gespräch bekommen Sie ein Angebot mit festem Umfang. Klare Bedingungen, die Sie vor dem Auftrag lesen.</p>
+    </section>
+    <section>
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-text-primary mb-5">Was ich nicht verspreche</h2>
+      <p class="text-base text-text-secondary leading-relaxed">Eine neue Website bringt nicht von allein neue Kunden, und einen bestimmten Platz bei Google kann niemand zusagen. Ich baue Ihre Seite so, dass die Grundlagen stimmen, und sage Ihnen, was sich danach messen lässt.</p>
+    </section>
+
+    <ul class="space-y-3 border-t border-border-subtle pt-8">
+      <li><a href="/leistungen/website-check/" class="group inline-flex items-start gap-2 text-primary font-medium hover:text-primary-hover"><span aria-hidden="true">→</span><span class="group-hover:underline underline-offset-2">Sie haben schon eine Website, selbst gebaut mit einem Baukasten oder mit KI? Dann sehen Sie sich den Website-Check an.</span></a></li>
+      <li><a href="/leistungen/seo/" class="group inline-flex items-start gap-2 text-primary font-medium hover:text-primary-hover"><span aria-hidden="true">→</span><span class="group-hover:underline underline-offset-2">Wenn es vor allem ums Gefundenwerden geht.</span></a></li>
+    </ul>
+
+    <div>
+      <a href="/kontakt/" class="inline-flex items-center px-6 py-3 rounded-lg bg-primary hover:bg-primary-hover text-white font-medium transition-all duration-200">
+        Schreiben Sie mir kurz, worum es geht.
+      </a>
+      <p class="mt-4 text-base text-text-secondary leading-relaxed">Sie bekommen eine ehrliche Einschätzung, ob und wie ich helfen kann.</p>
+    </div>
+
+  </div>
 </LeistungLayout>
